@@ -1,0 +1,115 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Notes → Quiz → Flashcards</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 10px;
+}
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+}
+button:hover {
+    background: #16a34a;
+}
+.output {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    text-align: left;
+}
+.card {
+    background: #334155;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 AI Notes → Quiz → Flashcards</h1>
+
+    <textarea id="notes" placeholder="Paste your notes here..."></textarea>
+
+    <br>
+    <button onclick="generateSummary()">📄 Summary</button>
+    <button onclick="generateQuiz()">❓ Quiz</button>
+    <button onclick="generateFlashcards()">🧩 Flashcards</button>
+
+    <div id="output" class="output"></div>
+</div>
+
+<script>
+function getText() {
+    return document.getElementById("notes").value;
+}
+
+// Simple Summary (first few sentences)
+function generateSummary() {
+    let text = getText();
+    let sentences = text.split(".");
+    let summary = sentences.slice(0, 3).join(".");
+    document.getElementById("output").innerHTML =
+        "<h3>📄 Summary</h3><p>" + summary + "</p>";
+}
+
+// Simple Quiz Generator
+function generateQuiz() {
+    let text = getText().split(" ");
+    let questions = "";
+
+    for (let i = 0; i < 5 && i < text.length; i++) {
+        let word = text[Math.floor(Math.random() * text.length)];
+        questions += `<div class="card">Q${i+1}: What is "${word}"?</div>`;
+    }
+
+    document.getElementById("output").innerHTML =
+        "<h3>❓ Quiz</h3>" + questions;
+}
+
+// Flashcards Generator
+function generateFlashcards() {
+    let lines = getText().split(".");
+    let cards = "";
+
+    lines.forEach((line, index) => {
+        if (line.trim() !== "") {
+            cards += `<div class="card"><b>Front:</b> ${line.trim()} <br><b>Back:</b> Explanation of ${line.trim()}</div>`;
+        }
+    });
+
+    document.getElementById("output").innerHTML =
+        "<h3>🧩 Flashcards</h3>" + cards;
+}
+</script>
+
+</body>
+</html>
